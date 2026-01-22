@@ -14,8 +14,7 @@ function createGrid() {
 createGrid();
 
 let square = document.getElementsByClassName("square");
-console.log("test1");
-console.log(square.length);
+
 for (let i = 0; i < square.length; i++) {
 	square[i].addEventListener("mouseover", (event) => {
 		event.target.style.backgroundColor = "blue";
