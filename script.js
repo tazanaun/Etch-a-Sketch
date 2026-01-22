@@ -5,21 +5,25 @@ function createGrid(numOfSquares = 16) {
 		for (let j = 0; j < numOfSquares; j++) {
 			newSquare = document.createElement("div");
 			newSquare.classList.add(`square`);
+			newSquare.style.width = `${100 / numOfSquares}%`;
 			container.appendChild(newSquare);
 		}
 	}
+	colorSquare();
 }
 createGrid();
 
-let square = document.getElementsByClassName("square");
-
-for (let i = 0; i < square.length; i++) {
-	square[i].addEventListener("mouseover", (event) => {
-		event.target.style.backgroundColor = "blue";
-	});
+function colorSquare() {
+	let square = document.getElementsByClassName("square");
+	for (let i = 0; i < square.length; i++) {
+		square[i].addEventListener("mouseover", (event) => {
+			event.target.style.backgroundColor = "blue";
+		});
+	}
 }
 
 let btn = document.querySelector("button");
 btn.addEventListener("click", () => {
 	let numOfSquares = +prompt("Enter the number Squares");
+	createGrid(numOfSquares);
 });
