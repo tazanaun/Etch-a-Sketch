@@ -1,12 +1,10 @@
-function createGrid() {
+function createGrid(numOfSquares = 16) {
 	const container = document.querySelector(".tiles");
-
-	for (let i = 0; i < 16; i++) {
-		for (let j = 0; j < 16; j++) {
+	container.innerHTML = "";
+	for (let i = 0; i < numOfSquares; i++) {
+		for (let j = 0; j < numOfSquares; j++) {
 			newSquare = document.createElement("div");
 			newSquare.classList.add(`square`);
-			//newSquare.style.backgroundColor = "grey";
-			//newSquare.textContent = "Test";
 			container.appendChild(newSquare);
 		}
 	}
@@ -20,3 +18,8 @@ for (let i = 0; i < square.length; i++) {
 		event.target.style.backgroundColor = "blue";
 	});
 }
+
+let btn = document.querySelector("button");
+btn.addEventListener("click", () => {
+	let numOfSquares = +prompt("Enter the number Squares");
+});
