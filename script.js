@@ -24,6 +24,10 @@ function colorSquare() {
 
 let btn = document.querySelector("button");
 btn.addEventListener("click", () => {
-	let numOfSquares = +prompt("Enter the number Squares");
+	let numOfSquares = 0;
+	while (numOfSquares < 1 || numOfSquares > 100)
+		numOfSquares = +prompt(
+			"Enter the number Squares between and including 1 and 100",
+		);
 	createGrid(numOfSquares);
 });
