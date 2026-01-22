@@ -1,0 +1,15 @@
+function createGrid() {
+	const container = document.querySelector(".tiles");
+
+	for (let i = 0; i < 16; i++) {
+		for (let j = 0; j < 16; j++) {
+			newSquare = document.createElement("div");
+			newSquare.classList.add(`square`);
+			//newSquare.style.backgroundColor = "grey";
+			//newSquare.textContent = "Test";
+			container.appendChild(newSquare);
+		}
+	}
+}
+
+createGrid();
