@@ -17,9 +17,16 @@ function colorSquare() {
 	let square = document.getElementsByClassName("square");
 	for (let i = 0; i < square.length; i++) {
 		square[i].addEventListener("mouseover", (event) => {
-			event.target.style.backgroundColor = "blue";
+			let red = getRandomColorValue();
+			let blue = getRandomColorValue();
+			let green = getRandomColorValue();
+			event.target.style.backgroundColor = `rgb(${red},${blue},${green})`;
 		});
 	}
+}
+
+function getRandomColorValue() {
+	return Math.floor(Math.random() * 256);
 }
 
 let btn = document.querySelector("button");
